@@ -2,9 +2,10 @@
    assets) so the installed PWA loads offline. The page itself is
    network-first (so updates reach players); local assets are
    cache-first. No external resources exist — three.js is vendored.
-   v2: Frog longest reach (4.2) + "Reach" rename, final icon set
-   (candidate 02 var-01). Old v1 cache purged on takeover. */
-var CACHE = "sashimi-land-v2";
+   v3: PWA top-shift rule — content shifts down 40px in installed
+   PWA / standalone mode (html.pwa-standalone --pwa-top-extra:40px).
+   Old v2 cache purged on takeover. */
+var CACHE = "sashimi-land-v3";
 var SHELL = [
   "./",
   "./index.html",
