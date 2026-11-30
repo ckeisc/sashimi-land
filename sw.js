@@ -2,10 +2,11 @@
    assets) so the installed PWA loads offline. The page itself is
    network-first (so updates reach players); local assets are
    cache-first. No external resources exist — three.js is vendored.
-   v4: re-publish with themed waves, wave preview, 6 slots, reach
-   preview, HP-only dishes and all 2026-11-30 builds since v3.
-   Old v3 cache purged on takeover. */
-var CACHE = "sashimi-land-v4";
+   v5: re-publish with new app icon (candidate 02 var-18, 6 plates,
+   doubled plate/sushi size), overflow menu stays open after wave
+   selection, redundant "Wave N chosen" toast removed.
+   Old v4 cache purged on takeover. */
+var CACHE = "sashimi-land-v5";
 var SHELL = [
   "./",
   "./index.html",

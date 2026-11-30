@@ -3917,9 +3917,7 @@ function selectWave(n){
     S.wave=n-1;
   }
   updateHUD(); updateNextWave(); syncWaveGrid();
-  $("menuPanel").hidden=true; $("menuBtn").setAttribute("aria-expanded","false");
   pop(520);
-  toast("Wave "+n+" chosen — seat your eaters, then press ▶ Start Wave "+n+".");
 }
 
 /* ============ SUSHI GALLERY — large live view of each type ====
