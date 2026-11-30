@@ -1,0 +1,31 @@
+{
+  "background_color": "#2b1c10",
+  "description": "Tower defense on a conveyor belt: seat hungry customers and eat the sushi wave before it eats your rating.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "en",
+  "name": "Sashimi Land",
+  "scope": "../",
+  "short_name": "Sashimi Land",
+  "start_url": "../index.html",
+  "theme_color": "#2b1c10"
+}
