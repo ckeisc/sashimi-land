@@ -2,10 +2,10 @@
    assets) so the installed PWA loads offline. The page itself is
    network-first (so updates reach players); local assets are
    cache-first. No external resources exist — three.js is vendored.
-   v3: PWA top-shift rule — content shifts down 40px in installed
-   PWA / standalone mode (html.pwa-standalone --pwa-top-extra:40px).
-   Old v2 cache purged on takeover. */
-var CACHE = "sashimi-land-v3";
+   v4: re-publish with themed waves, wave preview, 6 slots, reach
+   preview, HP-only dishes and all 2026-11-30 builds since v3.
+   Old v3 cache purged on takeover. */
+var CACHE = "sashimi-land-v4";
 var SHELL = [
   "./",
   "./index.html",

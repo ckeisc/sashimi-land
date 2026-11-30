@@ -130,6 +130,30 @@
     opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92%;text-align:center;
   }
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* ---------- REACH INFO PANEL — shown whenever an eater's
+     reach band is on the belt (the drag-hover preview or the
+     tap-a-seated-eater reference): just the eater's name and
+     what they Refuse — the band itself already shows the
+     reach. It sits at the TOP of the stage, below the eater
+     chips row and above the table, so it never covers the
+     table or the bottom of the screen. Purely a readout —
+     it never takes pointer events. The top offsets clear the
+     chips row: 8px + 56px chips on desktop, 6px + 47px at
+     ≤680px, 6px + 43px at ≤380px (see the media rules). --- */
+  /* Exactly TWO lines, kept compact (Joe, 2026-11-30): line 1
+     is the eater's name in plain bold text (no large heading),
+     line 2 is the Refuses line — small padding, tight line
+     spacing, no stat pills or extra rows. */
+  #reachPanel{
+    position:absolute;left:10px;top:72px;z-index:14;max-width:min(330px,calc(100vw - 20px));
+    background:rgba(43,28,16,.93);color:#ffe9c4;border:1.5px solid rgba(255,233,196,.35);
+    border-radius:9px;padding:4px 8px;pointer-events:none;box-shadow:0 6px 18px rgba(20,10,2,.4);
+    line-height:1.15;
+  }
+  #reachPanel[hidden]{display:none}
+  #reachPanelName{font-weight:800;font-size:13px;line-height:1.15}
+  #reachPanelStats{font-size:12.5px;line-height:1.15;margin-top:1px}
+  #reachPanelStats .rlabel{opacity:.72;font-weight:700;margin-right:3px}
   #banner{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(24,12,4,.55);z-index:12;padding:16px}
   #banner.show{display:flex}
   #banner .card{background:var(--panel-solid);border:2px solid var(--edge);border-radius:18px;padding:22px 26px;text-align:center;max-width:420px;box-shadow:var(--shadow)}
@@ -148,13 +172,22 @@
   .panel .hint{font-size:13px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45}
   .panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .panel ul{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
-  .legend{display:flex;flex-direction:column;gap:5px;margin:4px 0 10px}
-  .legend span{font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:8px}
-  .legend i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.25)}
-  .legend-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--chip);border:1.5px solid var(--edge);border-radius:11px;padding:8px 10px;font-size:12.5px;font-weight:700;min-height:42px}
-  .legend-row:active{transform:scale(.98)}
-  .legend-row i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.25)}
-  .legend-row .go{margin-left:auto;font-size:19px;line-height:1;color:var(--ink-soft);flex:none}
+  #menuPanel h2{margin-top:14px}
+  #menuPanel h2:first-of-type{margin-top:0}
+  #menuPanel .row{margin-top:2px}
+  .wavegrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:2px 0 4px}
+  .wavebtn{border:1.5px solid var(--edge);background:var(--chip);border-radius:11px;padding:8px 2px;font-weight:800;font-size:14px;min-height:42px;text-align:center}
+  .wavebtn:active{transform:scale(.96)}
+  .wavebtn .tick{font-size:11px;color:var(--teal)}
+  .wavebtn.next{background:var(--accent);border-color:var(--accent-dark);color:#fff}
+  .wavebtn.next .tick{color:#ffe9c4}
+  /* wave preview strip: one disc per plate, in spawn order —
+     rim colour ring around the topping colour, like a plate
+     seen from above; the boss disc is bigger and gold-ringed */
+  .wpstrip{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0 2px}
+  .pdisc{width:18px;height:18px;border-radius:50%;flex:0 0 auto;border:1.5px solid rgba(0,0,0,.18);background:radial-gradient(circle at 50% 50%, var(--top) 0 52%, var(--rim) 54% 100%)}
+  .pdisc.boss{width:25px;height:25px;border:2px solid #b97e14;box-shadow:0 0 0 2px #ffe1a1,0 0 9px rgba(233,161,59,.8)}
+  .wpcounts{font-size:12px;line-height:1.35;margin:2px 0 6px;opacity:.85}
 
   /* ---------- SUSHI GALLERY (large live 3D view) ---------- */
   #gallery{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(24,12,4,.62);padding:12px}
@@ -174,6 +207,9 @@
   /* Combined gallery: sushi section on top, eaters below, one view */
   #gallery .gsec{margin:18px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--ink-soft);border-top:1.5px solid var(--edge);padding-top:14px}
   #gallery .gsec.first{margin-top:0;border-top:0;padding-top:0}
+  #gallery ul.howto{margin:6px 0 2px;padding-left:18px;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+  #gallery ul.howto li{margin-bottom:6px}
+  #gallery ul.howto li:last-child{margin-bottom:0}
   #eaterStage{height:min(46vh,380px);min-height:240px;border-radius:14px;border:1.5px solid var(--edge);background:radial-gradient(circle at 50% 30%, #4a2c14, #241407 78%);overflow:hidden}
   #eaterStage canvas{display:block}
   #eaterStage .gfallback{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#ffe9c4;font-weight:700;line-height:1.5}
@@ -250,11 +286,13 @@
     #eaterRow{gap:6px;top:6px}
     .eater-plate{width:47px;height:47px}
     .eater-plate .face{width:31px;height:31px}
+    #reachPanel{top:61px}
   }
   @media (max-width:380px){
     #eaterRow{gap:5px}
     .eater-plate{width:43px;height:43px}
     .eater-plate .face{width:28px;height:28px}
+    #reachPanel{top:57px}
   }
   @media (max-width:680px){
     /* Bottom bar is just the three centred control buttons now —
@@ -320,13 +358,17 @@
 
   <!-- GAME AREA — one three.js scene, no scrolling -->
   <main id="stage">
-    <div id="scene" role="img" aria-label="Sashimi Land restaurant in 3D, matching the concept art: a wooden sushi counter in isometric view with an S-shaped conveyor belt with silver rails, and eight numbered eater slots on floor cushions around it — slot 1 Fox top-left corner, slot 2 Panda top long side, slot 3 empty top long side, slot 4 School Boy top-right corner, slot 5 Cat bottom-right corner, slot 6 Frog bottom long side, slot 7 empty bottom long side, slot 8 Raccoon bottom-left corner. Level 1 starts with only slots 2 and 6 seated. The counter runs horizontally on landscape screens and vertically on portrait phones — under cream paper lanterns and glowing shoji screens"></div>
+    <div id="scene" role="img" aria-label="Sashimi Land restaurant in 3D, matching the concept art: a wooden sushi counter in isometric view with an S-shaped conveyor belt with silver rails, and six numbered eater slots on floor cushions around it — slot 1 Panda top long side, slot 2 empty top long side, slot 3 School Boy top-right corner, slot 4 Frog bottom long side, slot 5 empty bottom long side, slot 6 Raccoon bottom-left corner. Level 1 starts with only slots 1 and 4 seated. The counter runs horizontally on landscape screens and vertically on portrait phones — under cream paper lanterns and glowing shoji screens"></div>
     <div id="fallback"><div class="card">
       <h2 style="margin-top:0">3D unavailable</h2>
       <p style="color:var(--ink-soft);line-height:1.45">This browser could not start WebGL, so the restaurant can't be drawn. Try opening Sashimi Land in plain Safari or Chrome.</p>
     </div></div>
     <div id="eaterRow" role="group" aria-label="Eaters — drag a plate onto a seat to seat that eater; drag a seated eater's plate back here to unseat them"></div>
     <div id="toast" role="status"></div>
+    <div id="reachPanel" hidden aria-hidden="true">
+      <div id="reachPanelName"></div>
+      <div id="reachPanelStats"></div>
+    </div>
     <div id="banner">
       <div class="card">
         <h2 id="bannerTitle">Service over!</h2>
@@ -345,26 +387,26 @@
     <div class="row" id="detailActions"></div>
   </section>
 
-  <!-- MENU PANEL -->
+  <!-- MENU PANEL — Options first, then the wave select.
+       There is no sushi list here: the gallery (the "i" button)
+       already covers every sushi type. -->
   <section class="panel" id="menuPanel" hidden aria-label="Menu">
     <button class="x" id="menuClose" aria-label="Close menu">✕</button>
-    <h2>Next wave</h2>
-    <p class="hint" id="nextWave">Wave 1: a gentle salmon-heavy service.</p>
-    <h2>Sushi on the belt</h2>
-    <p class="hint">Tap any sushi to see it large — the real 3D plate from the belt, up close.</p>
-    <div class="row" style="margin:0 0 10px"><button class="pbtn primary" id="galleryBtn">🍣 Open the sushi &amp; eaters gallery</button></div>
-    <div class="legend" id="legend"></div>
-    <h2>How it plays</h2>
-    <ul>
-      <li><b>Eight slots</b>, numbered clockwise from the top-left corner: 1 Fox (corner), 2 Panda (top long), 3 empty (top long), 4 School Boy (corner), 5 Cat (corner), 6 Frog (bottom long), 7 empty (bottom long), 8 Raccoon (corner). Level 1 starts with only <b>Slots 2 and 6</b> seated — one on each long side. Seat the rest before a wave by dragging an eater's plate from the row up top onto any numbered slot — drag onto an occupied slot to swap or replace, drag a seated eater's plate back to the row to send them home. Tap a seated eater's plate up top to upgrade their chopsticks; hated sushi slides past them.</li>
-      <li>Eaten plates stack beside the customer; <b>empty plates are your money</b> for chopstick upgrades. Seating is free — but each eater only reaches plates within their <b>Reach</b> along the belt from their slot (see the gallery).</li>
-      <li>Fullness is the cooldown — a full customer takes a tea break. The School Boy bursts ×3, the Raccoon dozes then panic-eats, and only the Frog touches wasabi bombs.</li>
-      <li>Plates drop out of the <b>🛸 UFO — START</b> at one end of the belt. A plate that rides all the way to the other end falls into <b>🕳 THE ABYSS</b> and costs a star. Lose all 5 and service ends. Clear 10 waves to win.</li>
-    </ul>
+    <h2>Options</h2>
     <div class="row">
       <button class="pbtn" id="soundBtn" aria-pressed="true">🔊 Sound on</button>
       <button class="pbtn" id="resetBtn">↻ Restart night</button>
     </div>
+    <h2>Choose a wave</h2>
+    <p class="hint" id="nextWave">Wave 1 · First Service — a gentle salmon-heavy service.</p>
+    <!-- WAVE PREVIEW — the selected wave's plates in spawn order,
+         rendered from waveComp() itself (see renderWavePreview),
+         so the strip is the exact sequence Start Wave will spawn.
+         The golden boss disc sits in its true position: last in
+         Wave 5, and every position in Wave 10. -->
+    <div class="wpstrip" id="wpStrip" role="img" aria-label="Plates in the selected wave, in the order they will spawn"></div>
+    <p class="wpcounts" id="wpCounts"></p>
+    <div class="wavegrid" id="waveGrid" role="group" aria-label="Choose which wave to play"></div>
   </section>
 
   <!-- SUSHI & EATERS GALLERY — one view with both sections:
@@ -395,6 +437,13 @@
         <span id="eaterCount"></span>
         <button class="pbtn" id="eaterNext">Next ›</button>
       </div>
+      <h3 class="gsec">How to play</h3>
+      <ul class="howto">
+        <li><b>Six slots</b>, numbered clockwise from the top: 1 Panda (top long), 2 empty (top long), 3 School Boy (corner), 4 Frog (bottom long), 5 empty (bottom long), 6 Raccoon (corner). Level 1 starts with only <b>Slots 1 and 4</b> seated — one on each long side. Seat the rest before a wave by dragging an eater's plate from the row up top onto any numbered slot — drag onto an occupied slot to swap or replace, drag a seated eater's plate back to the row to send them home. Tap a seated eater's plate up top to upgrade their chopsticks; hated sushi slides past them.</li>
+        <li>Eaten plates stack beside the customer; <b>empty plates are your money</b> for chopstick upgrades. Seating is free — but each eater only reaches plates within their <b>Reach</b> of their slot, and a long enough Reach stretches across to the next row of the belt (see the gallery).</li>
+        <li>Fullness is the cooldown — a full customer takes a tea break. The School Boy bursts ×3, the Raccoon dozes then panic-eats, and wasabi bombs are eaten by four eaters — Panda, Frog and Cat love them, and the Raccoon eats them as a neutral plate.</li>
+        <li>Plates drop out of the <b>🛸 UFO — START</b> at one end of the belt. A plate that rides all the way to the other end falls into <b>🕳 THE ABYSS</b> and costs a star. Lose all 5 and service ends. Clear 10 waves to win.</li>
+      </ul>
     </div>
   </section>
 
@@ -405,7 +454,7 @@
     <button class="ibtn" id="rotL" title="Rotate view counter-clockwise" aria-label="Rotate view counter-clockwise">↺</button>
     <button class="ibtn" id="rotR" title="Rotate view clockwise" aria-label="Rotate view clockwise">↻</button>
     <button class="ibtn" id="infoBtn" title="Info — sushi and eaters gallery" aria-haspopup="true" aria-controls="gallery" aria-label="Info — sushi and eaters gallery">i</button>
-    <button class="ibtn" id="menuBtn" title="Menu — next wave, sushi guide, how to play" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu">☰</button>
+    <button class="ibtn" id="menuBtn" title="Menu — options and wave select" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu">☰</button>
   </footer>
 
   <!-- ===== TEMP CAMERA TUNER — REMOVE LATER =====
@@ -430,53 +479,74 @@ function $(id){return document.getElementById(id);}
 
 /* ============ DATA — from the design brief ============ */
 var SUSHI={
-  /* Sushi HP doubled across the board (Joe, 2026-11-30, on top
+  /* HP is the ONLY stat a dish has (Joe, 2026-11-30): there is
+     no per-dish plate value and no per-dish speed. Every dish
+     eaten is worth exactly one empty plate, and every plate
+     rides the belt at the one BELT_SPEED below, so no plate can
+     ever catch up to or overtake another. Only HP varies.
+     Sushi HP doubled across the board (Joe, 2026-11-30, on top
      of the earlier doubling): every plate takes twice as much
      eating again to finish. */
-  salmon:{name:"Salmon", hp:12, speed:0.62, value:1, rim:"#ff8c66", top:"#ff7d5c", trait:"the everyday nigiri"},
-  tuna:  {name:"Tuna",   hp:16, speed:0.68, value:1, rim:"#d84a5e", top:"#c22f47", trait:"a little sturdier"},
-  shrimp:{name:"Shrimp", hp:8, speed:1.02, value:1, rim:"#ff5c8a", top:"#ff7aa8", trait:"two shrimp — bright pink"},
-  cali:  {name:"California roll", hp:20, speed:0.60, value:2, rim:"#e0762e", top:"#f3ead8", trait:"crab, avocado and cucumber, rolled inside-out"},
-  tamago:{name:"Tamago", hp:12, speed:0.65, value:1, rim:"#f4cf5a", top:"#f0bd2e", trait:"sweet egg"},
-  wasabi:{name:"Wasabi bomb", hp:12, speed:0.74, value:2, rim:"#4d9b4d", top:"#3d8b3d", trait:"spicy — only spice lovers touch it"},
-  golden:{name:"Golden tuna", hp:64, speed:0.34, value:5, rim:"#e9a13b", top:"#d4881f", trait:"slow boss plate, worth 5", boss:true},
-  ikura:{name:"Ikura", hp:12, speed:0.70, value:2, rim:"#e8762a", top:"#ff7a1a", trait:"salmon roe pearls in a nori cup"}
+  salmon:{name:"Salmon", hp:12, rim:"#ff8c66", top:"#ff7d5c", trait:"the everyday nigiri"},
+  tuna:  {name:"Tuna",   hp:16, rim:"#d84a5e", top:"#c22f47", trait:"a little sturdier"},
+  shrimp:{name:"Shrimp", hp:8, rim:"#ff5c8a", top:"#ff7aa8", trait:"two shrimp — bright pink"},
+  cali:  {name:"California roll", hp:20, rim:"#e0762e", top:"#f3ead8", trait:"crab, avocado and cucumber, rolled inside-out"},
+  tamago:{name:"Tamago", hp:12, rim:"#f4cf5a", top:"#f0bd2e", trait:"sweet egg"},
+  wasabi:{name:"Wasabi bomb", hp:12, rim:"#4d9b4d", top:"#3d8b3d", trait:"spicy — only spice lovers touch it"},
+  golden:{name:"Golden tuna", hp:64, rim:"#e9a13b", top:"#d4881f", trait:"boss plate — a mountain of HP", boss:true},
+  ikura:{name:"Ikura", hp:12, rim:"#e8762a", top:"#ff7a1a", trait:"salmon roe pearls in a nori cup"}
 };
+/* The one belt speed every plate travels at (belt units per
+   second) — there is no per-dish speed any more. */
+var BELT_SPEED=0.65;
 var CUSTOMERS={
-  fox:{name:"Fox", short:"Fox", eatDist:2.6, dmg:1, interval:0.5, fullPerBite:6, desc:"Salmon only — unstoppable on salmon, ignores the rest. Blue scarf, sharp nose for fish.", loves:["salmon"], hates:["tuna","cali","wasabi"], shirt:"#3f6d9e", hair:"#e07b2a", skin:"#f6e3c8"},
+  /* REFUSALS (Joe, 2026-11-30): each sushi type is refused by at
+     most ONE eater — no duplicates — and exactly ONE eater
+     refuses nothing. Panda is that eater: a Level 1 starter
+     whose whole identity is "eats anything", so a new player
+     always has one eater who never turns a plate away.
+       Fox → Tuna · Panda → nothing · School Boy → Wasabi bomb
+       Frog → California roll (kept) · Raccoon → Ikura
+       Cat → Tamago
+     The `hates` arrays below are the single source: the eating
+     logic (customerAct) never serves a hated type to that
+     eater, and the gallery, seat detail and reach-panel
+     "Refuses" lines all render from the same arrays. */
+  fox:{name:"Fox", short:"Fox", eatDist:2.6, dmg:1, interval:0.5, fullPerBite:6, desc:"Salmon only — unstoppable on salmon, ignores the rest. Blue scarf, sharp nose for fish.", loves:["salmon"], hates:["tuna"], shirt:"#3f6d9e", hair:"#e07b2a", skin:"#f6e3c8"},
   panda:{name:"Panda", short:"Panda", eatDist:3.6, dmg:2, interval:1.5, fullPerBite:4, desc:"Eats anything. Huge bites, never wastes a plate. Green hoodie, endless patience.", loves:["salmon","tuna","shrimp","cali","tamago","wasabi","golden","ikura"], hates:[], shirt:"#4d7c4d", hair:"#222222", skin:"#fbf7ee"},
   boy:{name:"School Boy", short:"Boy", eatDist:2.8, dmg:1, interval:0.32, fullPerBite:5, desc:"Sips tea, then demolishes 3 plates in a burst. Yellow hoodie, round glasses.", loves:["salmon","tuna","tamago","golden"], hates:["wasabi"], shirt:"#e9b83a", hair:"#6b4423", skin:"#f7d2a8"},
   frog:{name:"Frog", short:"Frog", eatDist:4.2, dmg:1, interval:0.6, fullPerBite:5, desc:"The only one who loves wasabi bombs. Also keen on tamago and shrimp.", loves:["wasabi","tamago","shrimp","salmon"], hates:["cali"], shirt:"#5da75d", hair:"#3d8b3d", skin:"#7ec850"},
-  raccoon:{name:"Raccoon", short:"Raccoon", eatDist:3.2, dmg:1, interval:0.42, fullPerBite:6, desc:"Dozes in his knit hat… then panic-eats anything about to pass him.", loves:["cali","shrimp","tuna","salmon"], hates:["wasabi"], shirt:"#8a5a34", hair:"#5a5a5a", skin:"#b9b3ab"},
-  cat:{name:"Cat", short:"Cat", eatDist:3.0, dmg:1, interval:0.45, fullPerBite:11, desc:"Eats everything, fast — then needs a tea break. Pink sweater, pink earmuffs.", loves:["salmon","tuna","shrimp","cali","tamago","wasabi","golden","ikura"], hates:[], shirt:"#e88bb0", hair:"#d9c6a5", skin:"#f3e6cf"}
+  raccoon:{name:"Raccoon", short:"Raccoon", eatDist:3.2, dmg:1, interval:0.42, fullPerBite:6, desc:"Dozes in his knit hat… then panic-eats anything about to pass him.", loves:["cali","shrimp","tuna","salmon"], hates:["ikura"], shirt:"#8a5a34", hair:"#5a5a5a", skin:"#b9b3ab"},
+  cat:{name:"Cat", short:"Cat", eatDist:3.0, dmg:1, interval:0.45, fullPerBite:11, desc:"Eats almost everything, fast — then needs a tea break. Pink sweater, pink earmuffs.", loves:["salmon","tuna","shrimp","cali","wasabi","golden","ikura"], hates:["tamago"], shirt:"#e88bb0", hair:"#d9c6a5", skin:"#f3e6cf"}
 };
 var ORDER=["fox","panda","boy","frog","raccoon","cat"];
 
-/* EIGHT eater slots around the counter, numbered clockwise from
-   the top-left corner — the numbers belong to the TABLE, so they
-   rotate with it when the table turns vertical on portrait phones:
-     1  top-left corner      Fox
-     2  top long side        Panda   ★ Level 1 starter
-     3  top long side        (new — empty, seat anyone here)
-     4  top-right corner     School Boy
-     5  bottom-right corner  Cat
-     6  bottom long side     Frog    ★ Level 1 starter
-     7  bottom long side     (new — empty, seat anyone here)
-     8  bottom-left corner   Raccoon
-   Four corner slots (1, 4, 5, 8) keep the concept-art cast in their
-   drawn spots; the two long sides carry two slots each (2+3 top,
-   6+7 bottom). Slots 3 and 7 are open cushions with no home animal —
-   any unseated customer chosen from the eater plates can sit there.
+/* SIX eater slots around the counter, numbered clockwise from
+   the top (Joe, 2026-11-30: the old corner slots 1 (Fox, top-left)
+   and 5 (Cat, bottom-right) are removed, and the remaining six
+   slots are re-numbered 1–6 in the same clockwise order — old 2
+   is new 1, old 3 is new 2, old 4 is new 3, old 6 is new 4,
+   old 7 is new 5, old 8 is new 6):
+     1  top long side        Panda   ★ Level 1 starter
+     2  top long side        (empty — seat anyone here)
+     3  top-right corner     School Boy
+     4  bottom long side     Frog    ★ Level 1 starter
+     5  bottom long side     (empty — seat anyone here)
+     6  bottom-left corner   Raccoon
+   The two long sides carry two slots each (1+2 top, 4+5 bottom);
+   two corner slots remain (3 top-right, 6 bottom-left). Slots 2
+   and 5 are open cushions with no home animal — any unseated
+   customer chosen from the eater plates can sit there. The Fox
+   and the Cat have no home slot any more, but both can still be
+   seated on any slot by drag-and-drop, like everyone else.
    Belt anchors and facing are computed from the belt path below. */
 var SEATS=[
-  {slot:1, x:-7.10, z:-1.35, homeType:"fox",     cushion:0xa8b98a},
-  {slot:2, x:-2.90, z:-3.90, homeType:"panda",   cushion:0xd9c9a3},
-  {slot:3, x: 0.90, z:-3.95, homeType:null,      cushion:0xc7d3e8},
-  {slot:4, x: 7.10, z:-2.00, homeType:"boy",     cushion:0xc7d3e8},
-  {slot:5, x: 7.10, z: 2.45, homeType:"cat",     cushion:0xe8c7d3},
-  {slot:6, x: 2.20, z: 3.90, homeType:"frog",    cushion:0xa8b98a},
-  {slot:7, x:-1.80, z: 3.90, homeType:null,      cushion:0xd9c9a3},
-  {slot:8, x:-6.15, z: 3.65, homeType:"raccoon", cushion:0xd9c9a3}
+  {slot:1, x:-2.90, z:-3.90, homeType:"panda",   cushion:0xd9c9a3},
+  {slot:2, x: 0.90, z:-3.95, homeType:null,      cushion:0xc7d3e8},
+  {slot:3, x: 7.10, z:-2.00, homeType:"boy",     cushion:0xc7d3e8},
+  {slot:4, x: 2.20, z: 3.90, homeType:"frog",    cushion:0xa8b98a},
+  {slot:5, x:-1.80, z: 3.90, homeType:null,      cushion:0xd9c9a3},
+  {slot:6, x:-6.15, z: 3.65, homeType:"raccoon", cushion:0xd9c9a3}
 ];
 SEATS.forEach(function(s){ s.ax=s.x; s.az=0; s.beltDist=0; s.dirx=0; s.dirz=1; s.rotY=0; s.cust=null; s.node=null; s.stackGroup=null; s.statusSprite=null; s.ring=null; s.badge=null; });
 var MAXWAVE=10, MAXLEAKS=5;
@@ -489,37 +559,56 @@ function makeCust(type){
 function resetState(){
   S={ plates:12, score:0, wave:0, leaks:0, phase:"prep", speed:1,
       selected:"fox", selSeat:-1, spawnQueue:[], spawnTimer:0, platesOnBelt:[], over:false, sound:true };
-  /* Level 1 starts with only TWO eaters seated: Slot 2 (Panda, top
-     long side) and Slot 6 (Frog, bottom long side) — one on each
-     long side. The other six slots start empty and can be seated
-     later by spending empty plates. */
+  /* Level 1 starts with only TWO eaters seated: Slot 1 (Panda, top
+     long side) and Slot 4 (Frog, bottom long side) — one on each
+     long side. The other four slots start empty and can be seated
+     later by dragging an eater's plate onto them. */
   SEATS.forEach(function(s){ s.cust=null; });
-  SEATS[1].cust=makeCust("panda");   /* Slot 2 */
-  SEATS[5].cust=makeCust("frog");    /* Slot 6 */
+  SEATS[0].cust=makeCust("panda");   /* Slot 1 */
+  SEATS[3].cust=makeCust("frog");    /* Slot 4 */
 }
 
-/* ============ WAVES ============ */
+/* ============ WAVES ============
+   Every wave is a DETERMINISTIC themed script (Joe, 2026-11-30):
+   a theme name plus one fixed, ordered plate sequence — no
+   random draws, so a wave plays identically every run. This
+   table is the single source for BOTH sides of the game:
+     · Start Wave consumes waveComp(w) — a copy of seq, in order;
+     · the wave-select preview renders waveComp(w) too,
+   so the sequence previewed in the menu is exactly the sequence
+   that spawns, plate for plate, in the same positions.
+   Boss placement: Wave 5's golden tuna is the FINAL plate of
+   its sequence, and Wave 10 is boss plates ONLY — every one of
+   its plates is a golden tuna, demanding maximum eating power. */
+var WAVE_DEFS=[
+  {theme:"First Service", blurb:"a gentle salmon-heavy service. The Fox shines here.",
+   seq:["salmon","salmon","tamago","salmon","tuna","salmon","tamago","salmon"]},
+  {theme:"Tuna Time", blurb:"tuna joins the belt, plate after plate.",
+   seq:["tuna","salmon","tuna","tuna","tamago","tuna","salmon","tuna","tuna","salmon"]},
+  {theme:"Shrimp Parade", blurb:"shrimp after shrimp — quick little plates on parade.",
+   seq:["shrimp","salmon","shrimp","shrimp","tamago","shrimp","salmon","shrimp","tuna","shrimp","shrimp","salmon"]},
+  {theme:"California Dreaming", blurb:"sturdy California rolls — bring big bites (Panda).",
+   seq:["cali","salmon","cali","tamago","cali","shrimp","cali","tuna","cali","salmon","cali","shrimp","cali","tamago"]},
+  {theme:"The Golden Arrival", blurb:"a mixed rush builds — then the golden tuna boss rolls out last.",
+   seq:["salmon","tuna","shrimp","wasabi","cali","salmon","tuna","wasabi","shrimp","cali","salmon","tuna","shrimp","wasabi","cali","salmon","golden"]},
+  {theme:"Wasabi Rush", blurb:"wasabi bombs everywhere — Panda, Frog and Cat love them.",
+   seq:["wasabi","salmon","wasabi","shrimp","wasabi","cali","wasabi","tuna","wasabi","salmon","wasabi","shrimp","wasabi","tamago","wasabi","cali","wasabi","salmon"]},
+  {theme:"Ikura Nights", blurb:"glossy roe cups, one after another. The Raccoon won't touch them.",
+   seq:["ikura","salmon","ikura","tuna","ikura","shrimp","ikura","cali","ikura","tamago","ikura","salmon","ikura","wasabi","ikura","shrimp","ikura","tuna","ikura","cali"]},
+  {theme:"Shrimp & Cali Rush", blurb:"a rush of shrimp and California rolls, back and forth.",
+   seq:["shrimp","cali","shrimp","cali","salmon","shrimp","cali","tuna","shrimp","cali","shrimp","wasabi","cali","shrimp","ikura","cali","shrimp","salmon","cali","shrimp","tuna","cali"]},
+  {theme:"Everything at Once", blurb:"the whole menu, nearly all at once.",
+   seq:["salmon","tuna","shrimp","cali","tamago","wasabi","ikura","salmon","tuna","cali","shrimp","ikura","wasabi","tamago","salmon","cali","tuna","ikura","shrimp","wasabi","salmon","tuna","cali","ikura"]},
+  {theme:"The Golden Gauntlet", blurb:"nothing but golden tuna boss plates, the whole wave. Bring maximum eating power.",
+   seq:["golden","golden","golden","golden","golden","golden","golden","golden","golden","golden","golden","golden","golden","golden","golden"]}
+];
 function waveComp(w){
-  var q=[], i, n=6+w*2;
-  var pool=["salmon","salmon","tamago"];
-  if(w>=2) pool.push("tuna","tuna");
-  if(w>=3) pool.push("shrimp","shrimp");
-  if(w>=4) pool.push("cali");
-  if(w>=5) pool.push("wasabi");
-  if(w>=6){ pool.push("shrimp","cali","tuna"); }
-  if(w>=7) pool.push("ikura","ikura");
-  if(w>=9){ pool.push("ikura","cali"); }
-  for(i=0;i<n;i++) q.push(pool[Math.floor(Math.random()*pool.length)]);
-  if(w===1) q=["salmon","salmon","tamago","salmon","tuna","salmon","tamago","salmon"];
-  if(w===5||w===10) q.push("golden");
-  return q;
+  var def=WAVE_DEFS[Math.max(1,Math.min(MAXWAVE,w))-1];
+  return def.seq.slice();
 }
 function waveDesc(w){
-  if(w===1) return "Wave 1: a gentle salmon-heavy service. The Fox shines here.";
-  if(w===5) return "Wave 5: the golden fatty tuna arrives — a slow boss worth 5 plates.";
-  if(w===10) return "Wave 10: the full house. Everything, fast — plus a golden tuna.";
-  var pool={2:"tuna joins the belt.",3:"shrimp — fast plates incoming.",4:"California rolls join — sturdy plates, bring big bites (Panda).",6:"wasabi bombs appear. Only the Frog will touch them.",7:"ikura arrives — glossy roe cups worth 2 plates.",8:"a rush of shrimp and California rolls.",9:"nearly everything, nearly all at once."};
-  return "Wave "+w+": "+(pool[w]||"a busier mixed service.");
+  var def=WAVE_DEFS[Math.max(1,Math.min(MAXWAVE,w))-1];
+  return "Wave "+w+" · "+def.theme+" — "+def.blurb;
 }
 
 /* ============ AUDIO (tiny pop, created on first tap) ============ */
@@ -564,9 +653,10 @@ var beltPath=(function(){
 
 /* Seat anchors: the nearest point on the belt to each concept-art
    seat, plus the facing direction from the seat toward that point.
-   beltDist is that anchor's distance ALONG the belt — an eater
-   reaches plates whose along-belt distance from beltDist is within
-   their eatDist (see customerAct). */
+   beltDist is that anchor's distance ALONG the belt. Whether a
+   plate is within an eater's eatDist of a seat is decided by the
+   one shared reach test below (plateInReach), used by both the
+   eating logic and the reach preview. */
 SEATS.forEach(function(s){
   var best=null, bd=1e18, bi=0;
   beltPath.pts.forEach(function(p,pi){
@@ -580,6 +670,62 @@ SEATS.forEach(function(s){
   var vx=s.ax-s.x, vz=s.az-s.z, L=Math.hypot(vx,vz)||1;
   s.dirx=vx/L; s.dirz=vz/L; s.rotY=Math.atan2(vx,vz);
 });
+
+/* ============ REACH TEST (shared by eating + preview) ========
+   A plate at belt distance `dist` is in reach of an eater with
+   reach `reach` seated at `seat` when EITHER:
+   (a) it is within `reach` of the seat's belt anchor measured
+       ALONG the belt — the stretch of belt passing in front of
+       the seat; OR
+   (b) it is within `reach` of the SEAT ITSELF measured as a
+       straight line across the table — a long enough reach
+       stretches across the counter to the ADJACENT belt run.
+   The long-side seats sit 3.9 from the middle run, so Frog's 4.2
+   is the only reach that clears the gap (Panda's 3.6 cannot) —
+   that cross-row stretch is what makes his reach special.
+   customerAct() eats by this test and showReachPreview() draws
+   this test, so the band always shows exactly what can be eaten.
+   Positions are table-local XZ; plates ride at belt height, so
+   the vertical difference is ignored. */
+var _reachPt=new THREE.Vector3();
+function plateInReach(seat,reach,dist){
+  if(Math.abs(dist-seat.beltDist)<=reach) return true;
+  beltPath.pointAt(dist,_reachPt);
+  var dx=_reachPt.x-seat.x, dz=_reachPt.z-seat.z;
+  return dx*dx+dz*dz<=reach*reach;
+}
+/* The stretches of belt (as [d0,d1] along-belt intervals) that
+   the reach test accepts from `seat` — used to draw the preview
+   band. Samples the belt path, keeps every sample the test
+   accepts, groups neighbouring samples into intervals, pads
+   each by one sample step (so a band edge never clips a plate
+   the test accepts) and merges intervals that nearly touch.
+   A short reach yields the single familiar window around the
+   anchor; Frog's 4.2 yields a second interval on the adjacent
+   run as well. */
+function reachIntervals(seat,reach){
+  var pts=beltPath.pts, ivs=[], run=null, cum=0, i;
+  for(i=0;i<pts.length;i++){
+    if(i>0) cum+=pts[i].distanceTo(pts[i-1]);
+    var ok;
+    if(Math.abs(cum-seat.beltDist)<=reach) ok=true;
+    else{
+      var dx=pts[i].x-seat.x, dz=pts[i].z-seat.z;
+      ok=(dx*dx+dz*dz<=reach*reach);
+    }
+    if(ok){ if(!run) run=[cum,cum]; else run[1]=cum; }
+    else if(run){ ivs.push(run); run=null; }
+  }
+  if(run) ivs.push(run);
+  var merged=[];
+  ivs.forEach(function(iv){
+    var a=Math.max(0,iv[0]-0.2), b=Math.min(beltPath.total,iv[1]+0.2);
+    var last=merged[merged.length-1];
+    if(last && a<=last[1]+0.05) last[1]=Math.max(last[1],b);
+    else merged.push([a,b]);
+  });
+  return merged;
+}
 
 /* ============ THREE — scene, isometric diamond camera ============ */
 var renderer=null, scene=null, camera=null, threeOK=false;
@@ -1141,7 +1287,7 @@ function layoutCamera(){
      far cushion clears the back wall; camera azimuth straightens
      to almost due south so the long axis projects almost purely
      vertically — a larger azimuth skewed the near-end eaters
-     (Frog, Cat) sideways and pushed Cat off the left edge. */
+     sideways and pushed the near-end eaters off the left edge. */
   if(tableGroup){
     tableGroup.rotation.y= portrait? -Math.PI/2 : 0;
     tableGroup.position.set(0,0, portrait? 1.0 : 0);
@@ -1173,15 +1319,15 @@ function layoutCamera(){
      the side eaters and their slot badges sit ~1.3–1.5 world
      units out from the seat centres (badges float a full unit
      beyond the cushion, away from the belt), and the near-end
-     pair (slots 4 and 5, world z ≈ 8.1, badges ≈ 9.1) are
+     seat (slot 3, world z ≈ 8.1, badge ≈ 9.1) is
      magnified ~1.3× by perspective and fell off the bottom of
-     the frame entirely, while Frog (6) hung off the left edge
-     and slot 3 off the right. The fit below is sized from the
+     the frame entirely, while Frog (slot 4) hung off the left edge
+     and slot 2 off the right. The fit below is sized from the
      seats' full extent INCLUDING badges (radius ≈1.5 around
      every seat centre, head height included) and the portrait
      target shifts toward the near end (z 2.0) to balance the
      near pair's perspective magnification against the far end.
-     Verified by projecting all eight seats' bounding circles
+     Verified by projecting all six seats' bounding circles
      across portrait aspects 0.46–0.90: worst projected extent
      ≈0.86 of the half-frame, so every seat, body, cushion and
      badge stays fully in frame and tappable. Landscape framing
@@ -1190,8 +1336,8 @@ function layoutCamera(){
      closer in BOTH orientations (margins ×0.90). The portrait
      fit had the headroom to absorb it (worst seat extent goes
      ≈0.83 → ≈0.92 of the half-frame). Landscape's binding seat
-     is the near corner (slot 5, Cat), so the landscape push-up
-     shift deepens 0.5 → 1.1 at the same time, re-balancing her
+     is the near corner seat, so the landscape push-up
+     shift deepens 0.5 → 1.1 at the same time, re-balancing it
      from ≈1.10 (out) back to ≈0.96 while the far side stays
      ≈0.79 — everything remains in frame. */
   var fov, halfW, halfH, margin;
@@ -1213,9 +1359,9 @@ function layoutCamera(){
      centre below the frame centre; aiming toward the near
      side re-centres the whole table + eaters upward and buys
      the headroom the closer zoom needs (the deepened shift is
-     what keeps the near corner seat, slot 5, in frame at the
+     what keeps the near corner seat in frame at the
      new zoom), while the fit extents above still keep all
-     eight seats and customers fully in frame. The shift
+     six seats and customers fully in frame. The shift
      follows camAz, so the framing holds while the table is
      rotated. (Portrait uses its own widened fit and target,
      above.) */
@@ -1233,6 +1379,20 @@ function layoutCamera(){
   camera.position.set(tgt.x+Math.sin(camAz)*r, tgt.y+y, tgt.z+Math.cos(camAz)*r);
   camera.lookAt(tgt);
   camera.updateProjectionMatrix();
+  /* --- seat numbers orient toward the camera ---
+     Each mat number lies flat on its cushion, but its disc is
+     spun in its own plane by (camAz − the table group's own
+     rotation) so the digit's "up" points away from the camera
+     in world space: every number stays upright and readable
+     from the camera's viewpoint at every rotation tick, in
+     landscape and in portrait (where the table group itself
+     turns −90°). layoutCamera runs on every frame of the
+     rotation ease, so the numbers turn smoothly with the
+     camera instead of snapping. */
+  if(tableGroup){
+    var badgeRot=camAz-tableGroup.rotation.y;
+    SEATS.forEach(function(seat){ if(seat.badge) seat.badge.rotation.y=badgeRot; });
+  }
 }
 function resize(){
   if(!renderer) return;
@@ -1465,30 +1625,34 @@ function makeCustomerGroup(type){
   return g;
 }
 /* Seat number PRINTED ON THE MAT (Joe, 2026-11-30): there is no
-   floating badge any more. Each number is a flat printed disc
-   lying flush on the top of the round cushion/mat the eater
-   sits on — a filled circle with the slot number, amber for
-   corner slots (1, 4, 5, 8), teal for long-side slots
-   (2, 3, 6, 7), with a star for the two Level 1 starters (2, 6).
-   The disc is part of the seat's own group, so it lies on the
-   mat, turns with the table in portrait, and is only ever seen
-   on the cushion itself — never hovering in the air. It is
-   printed toward the belt-facing edge of the cushion top so it
-   stays visible in front of a seated eater. */
+   floating badge any more, and no small coloured disc either.
+   Each seat's number is one LARGE white numeral printed flat
+   on the round cushion/mat the eater sits on. There is NO
+   circle drawn around the number — an earlier build ringed it
+   with a thin white circle inside the cushion, which read as a
+   smaller circle inside the bigger cushion circle; the ring is
+   gone and the digit alone is enlarged to fill the cushion's
+   own circle, centred in it, keyed with a dark outline so the
+   white stays readable against every cushion colour. The disc
+   lies in the table group exactly centred on the cushion —
+   its centre coincides with the cushion's centre — flat on
+   the cushion top, never hovering in the air. The disc is spun in its own plane
+   by layoutCamera so the digit always orients toward the
+   camera: upright and readable from the camera's viewpoint at
+   every table rotation, in landscape and portrait alike. */
 function makeMatNumber(seat){
-  var isCorner = (seat.slot===1||seat.slot===4||seat.slot===5||seat.slot===8);
-  var isStarter = (seat.slot===2||seat.slot===6);
-  var c=document.createElement("canvas"); c.width=c.height=128;
+  var c=document.createElement("canvas"); c.width=c.height=256;
   var g=c.getContext("2d");
-  g.beginPath(); g.arc(64,64,54,0,Math.PI*2);
-  g.fillStyle= isCorner? "#e9a13b" : "#2e7d6b"; g.fill();
-  g.lineWidth=7; g.strokeStyle="#fff8ec"; g.stroke();
-  g.fillStyle="#fff8ec"; g.font="800 58px 'Trebuchet MS',sans-serif";
+  /* the number alone: big, white, centred in the cushion's
+     circle — no ring or inner circle drawn around it */
+  g.font="900 228px 'Trebuchet MS',sans-serif";
   g.textAlign="center"; g.textBaseline="middle";
-  g.fillText(String(seat.slot),64, isStarter? 56:66);
-  if(isStarter){ g.font="800 26px 'Trebuchet MS',sans-serif"; g.fillText("★",64,94); }
+  g.lineJoin="round"; g.lineWidth=22; g.strokeStyle="rgba(43,28,16,0.85)";
+  g.strokeText(String(seat.slot),128,128);
+  g.fillStyle="#ffffff";
+  g.fillText(String(seat.slot),128,128);
   var tex=new THREE.CanvasTexture(c); if("colorSpace" in tex) tex.colorSpace=THREE.SRGBColorSpace;
-  var geo=new THREE.CircleGeometry(0.27,32);
+  var geo=new THREE.CircleGeometry(0.58,32);
   geo.rotateX(-Math.PI/2);
   var m=new THREE.Mesh(geo, new THREE.MeshBasicMaterial({map:tex,transparent:true}));
   m.renderOrder=2;
@@ -1504,13 +1668,16 @@ function buildSeats(){
     var matBase=cyl(0.74,0.74,0.035,mat(0x8a7a5a,0.95),0,0.018,0,sg,32); matBase.castShadow=false;
     seat.stoolGroup=sg;
     /* Seat number printed on the mat only: a flat disc flush
-       with the cushion top, toward its belt-facing edge — no
-       floating badge anywhere. It lies in the table group at
-       the cushion's own position (offset toward the belt along
-       the seat's facing direction) so the printed number stays
-       upright to the camera while sitting flat on the mat. */
+       with the cushion top, exactly centred on the cushion —
+       no floating badge anywhere. It lies in the table group
+       at the cushion's own centre (seat.x, seat.z), sitting
+       flat on the mat, so the digit sits centred inside the
+       cushion's circle; layoutCamera spins the disc in its
+       own plane (seat.badge) about that shared centre, so it
+       stays centred and reads upright from the camera's
+       viewpoint, however the table is rotated. */
     var matNum=makeMatNumber(seat);
-    matNum.position.set(seat.x+seat.dirx*0.34,0.125,seat.z+seat.dirz*0.34);
+    matNum.position.set(seat.x,0.125,seat.z);
     tableGroup.add(matNum); seat.badge=matNum;
     /* pulsing ring + "+" marker for an empty cushion */
     var ring=new THREE.Mesh(new THREE.TorusGeometry(0.78,0.045,10,40),
@@ -3255,12 +3422,35 @@ function makePlateMesh(p){
   /* No steam: sushi is served cold, so nothing rises off the
      plates (the white "smoke" wisps the old plates carried are
      gone). */
-  /* hp bar: two sprites, shown once the plate is bitten */
-  var bg=new THREE.Sprite(new THREE.SpriteMaterial({color:0x1c1005,transparent:true,opacity:0.55,depthWrite:false}));
-  bg.scale.set(1.0,0.12,1); bg.position.y=1.12; bg.visible=false; g.add(bg);
-  var fg=new THREE.Sprite(new THREE.SpriteMaterial({color:0xe8563a,transparent:true,opacity:0.95,depthWrite:false}));
-  fg.scale.set(1.0,0.12,1); fg.position.y=1.12; fg.visible=false; g.add(fg);
-  p.hpBg=bg; p.hpFg=fg;
+  /* hp bar: ONE sprite, shown once the plate is bitten. The
+     grey track and the red fill are drawn into the SAME canvas
+     texture, in the same pixel coordinates, so the fill sits
+     exactly on top of the track — same position, same full
+     width, same left-edge anchoring — by construction. (The old
+     bar was two sprites: updateHPBar shifted the fill sprite by
+     the CAMERA's right vector, but a sprite position lives in
+     the plate group's local space — rotated by the belt tangent
+     and the table group, and scaled 1.25 — so the offset landed
+     in the wrong direction, at the wrong size, with a depth
+     component that also pushed the fill up/down on screen. The
+     two sprites therefore drifted apart and read as two bars.) */
+  var hpCanvas=document.createElement("canvas"); hpCanvas.width=128; hpCanvas.height=16;
+  var hpTex=new THREE.CanvasTexture(hpCanvas);
+  if("colorSpace" in hpTex) hpTex.colorSpace=THREE.SRGBColorSpace;
+  var hpBar=new THREE.Sprite(new THREE.SpriteMaterial({map:hpTex,transparent:true,depthWrite:false}));
+  /* Bar height (Joe, 2026-11-30): sits JUST above the sushi,
+     not floating high over the plate. The tallest topping is
+     the wasabi crown at y ≈ 0.69 (nigiri slabs top out at
+     ≈ 0.31, ikura at ≈ 0.59); with the sprite's half-height
+     of 0.0625, a centre of 0.78 puts the bar's lower edge at
+     ≈ 0.72 — a small clear gap above even the tallest dish,
+     no overlap, and clearly attached to its own plate.
+     (Was y=1.12, which floated ~0.43 above the wasabi and
+     ~0.81 above a nigiri, so bars read as belonging to the
+     wrong dish.) */
+  hpBar.scale.set(1.0,0.125,1); hpBar.position.y=0.78; hpBar.visible=false; g.add(hpBar);
+  p.hpBar=hpBar; p.hpCanvas=hpCanvas; p.hpTex=hpTex; p._hpDrawn=-1;
+  drawHPBar(p,1);
   /* Plate + sushi 25% bigger (Joe, 2026-11-30): the whole group —
      dish and the sushi on top — scales up together around its own
      centre, so the dish stays centred on the belt with its base on
@@ -3272,15 +3462,33 @@ function makePlateMesh(p){
   return g;
 }
 
+/* Paint the hp bar's single texture: the grey track spans the
+   full 128px width and the red fill is painted from the same
+   left edge to frac × the same width, so the fill can only ever
+   drain INSIDE the track. Colours/alphas match the old two
+   sprites exactly (track 0x1c1005 at 0.55, fill 0xe8563a at
+   0.95) — only the geometry changed. */
+function drawHPBar(p,frac){
+  var g=p.hpCanvas.getContext("2d");
+  g.clearRect(0,0,128,16);
+  g.fillStyle="rgba(28,16,5,0.55)";
+  g.fillRect(0,0,128,16);
+  if(frac>0){
+    g.fillStyle="rgba(232,86,58,0.95)";
+    g.fillRect(0,0,Math.round(128*frac),16);
+  }
+  p.hpTex.needsUpdate=true;
+  p._hpDrawn=frac;
+}
 function updateHPBar(p){
   var show=p.hp<p.maxHp;
-  p.hpBg.visible=show; p.hpFg.visible=show;
+  p.hpBar.visible=show;
   if(!show) return;
   var frac=Math.max(0,p.hp/p.maxHp);
-  p.hpFg.scale.x=1.0*frac;
-  var right=new THREE.Vector3().setFromMatrixColumn(camera.matrix,0);
-  p.hpFg.position.copy(right.multiplyScalar(-(1-frac)*0.5));
-  p.hpFg.position.y=1.12;
+  /* updateHPBar runs every frame for visible bars, but the
+     texture only needs repainting when the fraction changes
+     (i.e. on a bite) — hp is integral, so this stays cheap. */
+  if(frac!==p._hpDrawn) drawHPBar(p,frac);
 }
 
 /* ============ FX: floating text + chopstick jabs ============ */
@@ -3350,7 +3558,7 @@ function seatIndexOfType(type){
   return -1;
 }
 /* Index of the slot where this customer is actually seated, or -1.
-   (Slots 3 and 7 are open cushions, so a customer can be seated
+   (Slots 2 and 5 are open cushions, so a customer can be seated
    away from their home slot.) */
 function seatIndexOfCust(type){
   for(var i=0;i<SEATS.length;i++) if(SEATS[i].cust && SEATS[i].cust.type===type) return i;
@@ -3452,7 +3660,171 @@ var plateDrag=null, suppressPlateClick=0;
 function startPlateDrag(e,key,el){
   if(e.button!=null && e.button>0) return;
   if(S.phase!=="prep" || S.over) return;
-  plateDrag={key:key, el:el, x0:e.clientX, y0:e.clientY, active:false, ghost:null};
+  plateDrag={key:key, el:el, x0:e.clientX, y0:e.clientY, active:false, ghost:null, hoverSeat:-1};
+}
+/* Which seat (index into SEATS) is the pointer over right now, or
+   -1. Same hit test the drop itself uses — raycast the seat hit
+   cylinders, then a screen-space fallback to the nearest projected
+   seat centre within ~90px — so the reach preview below lights up
+   for exactly the seat a drop would land on. */
+function seatAtPointer(clientX,clientY){
+  if(!renderer || !raycaster || !pointerV || !camera) return -1;
+  var dom=renderer.domElement, r=dom.getBoundingClientRect();
+  if(!r.width || !r.height) return -1;
+  pointerV.x=((clientX-r.left)/r.width)*2-1;
+  pointerV.y=-((clientY-r.top)/r.height)*2+1;
+  raycaster.setFromCamera(pointerV,camera);
+  var hitObjs=[];
+  SEATS.forEach(function(s){ if(s.hit) hitObjs.push(s.hit); });
+  var hits=raycaster.intersectObjects(hitObjs,false);
+  if(hits.length) return hits[0].object.userData.seatIndex;
+  var best=-1, bd=90;
+  for(var si=0; si<SEATS.length; si++){
+    if(!SEATS[si].hit) continue;
+    var wp=new THREE.Vector3();
+    SEATS[si].hit.getWorldPosition(wp); wp.y+=0.6; wp.project(camera);
+    if(wp.z>1) continue;
+    var sx=(wp.x*0.5+0.5)*r.width+r.left, sy=(-wp.y*0.5+0.5)*r.height+r.top;
+    var dd=Math.hypot(clientX-sx, clientY-sy);
+    if(dd<bd){ bd=dd; best=si; }
+  }
+  return best;
+}
+
+/* ============ REACH PREVIEW (drag hover + tap reference) ======
+   Show — big and bright, right on the belt — exactly how far an
+   eater reaches from a seat: every stretch of belt the shared
+   reach test (plateInReach) accepts — the window along the belt
+   around the seat's anchor, PLUS any stretch on the adjacent
+   belt run the eater is physically close enough to stretch
+   across to (Frog's 4.2). customerAct() eats by the same test,
+   so the band shows exactly what can be eaten, on every row.
+   The preview is a glowing amber band laid over each reachable
+   stretch, wider than the belt itself, with a white end bar at
+   each limit, a bright ring under every plate currently in
+   reach and a marker on the seat's belt anchor. It appears two ways:
+   (1) while a plate drag hovers over a seat — how far that
+   eater WOULD reach if seated there; rebuilt only when the
+   hovered seat (or the dragged eater) changes, removed the
+   moment the drag ends or the pointer leaves every seat;
+   (2) tapping a SEATED eater — a reference view of the reach
+   they actually have from their slot, which stays up until
+   the player taps that eater again, taps anywhere else, a
+   drag starts, or a wave starts.
+   Whenever the band is shown, the eater's info panel
+   (#reachPanel) is shown with it — just the eater's name and
+   what they Refuse — at the top of the stage, below the eater
+   chips row, so it never covers the table or the bottom of
+   the screen. The band pulses gently in the frame loop.
+   Purely visual: it never touches game state. */
+var reachPreview={group:null, mats:[], seatIndex:-1, key:null};
+/* Seat whose reach is pinned on the belt by TAPPING its seated
+   eater — the reference view — as opposed to the transient
+   drag-hover preview. -1 = no tap reference showing. Any
+   clearReachPreview() call drops the reference too. */
+var reachRefSeat=-1;
+/* ---- eater info panel: shown whenever reach is shown -------
+   Name and Refuses only — the band on the belt already shows
+   the reach, so no Reach / Bite / bite rate / Loves here. --- */
+function showReachPanel(key){
+  var c=CUSTOMERS[key]; if(!c) return;
+  var hates=c.hates.length? c.hates.map(function(k){return SUSHI[k].name;}).join(", ") : "nothing";
+  $("reachPanelName").textContent=c.name;
+  $("reachPanelStats").innerHTML=
+    '<span class="rlabel">Refuses</span><b>'+hates+'</b>';
+  $("reachPanel").hidden=false;
+}
+function hideReachPanel(){ var p=$("reachPanel"); if(p) p.hidden=true; }
+function clearReachPreview(){
+  if(reachPreview.group){
+    reachPreview.group.traverse(function(o){
+      if(o.geometry && !o.isSprite) o.geometry.dispose();
+      if(o.material){ (Array.isArray(o.material)? o.material:[o.material]).forEach(function(m){ if(m.map) m.map.dispose(); m.dispose(); }); }
+    });
+    if(reachPreview.group.parent) reachPreview.group.parent.remove(reachPreview.group);
+  }
+  reachPreview.group=null; reachPreview.mats=[]; reachPreview.seatIndex=-1; reachPreview.key=null;
+  reachRefSeat=-1; hideReachPanel();
+}
+function reachBandGeometry(d0,d1,hw,y){
+  var n=Math.max(2,Math.ceil((d1-d0)/0.15));
+  var verts=[], idx=[], p=new THREE.Vector3(), tan=new THREE.Vector3();
+  var up=new THREE.Vector3(0,1,0), nor=new THREE.Vector3();
+  for(var i=0;i<=n;i++){
+    var d=d0+(d1-d0)*i/n;
+    beltPath.pointAt(d,p); beltPath.tangentAt(d,tan);
+    nor.crossVectors(up,tan).normalize();
+    verts.push(p.x+nor.x*hw, y, p.z+nor.z*hw, p.x-nor.x*hw, y, p.z-nor.z*hw);
+    if(i>0){ var a=(i-1)*2; idx.push(a,a+1,a+2, a+1,a+3,a+2); }
+  }
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(verts,3));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  return geo;
+}
+function showReachPreview(key,seatIndex){
+  if(!threeOK || !tableGroup || !window.THREE) return;
+  if(reachPreview.seatIndex===seatIndex && reachPreview.key===key) return;
+  clearReachPreview();
+  var seat=SEATS[seatIndex], c=CUSTOMERS[key];
+  if(!seat || !c) return;
+  var reach=c.eatDist;
+  /* every stretch of belt the reach test accepts from this seat —
+     usually one window around the seat's anchor, plus a second
+     stretch on the adjacent run when the reach is long enough to
+     stretch across the counter (Frog) */
+  var ivs=reachIntervals(seat,reach);
+  var g=new THREE.Group();
+  var mats=[];
+  function previewMat(color,opacity){
+    var m=new THREE.MeshBasicMaterial({color:color,transparent:true,opacity:opacity,side:THREE.DoubleSide,depthWrite:false});
+    m.userData.base=opacity; mats.push(m); return m;
+  }
+  /* wide soft under-glow, then the solid amber band on the belt —
+     one pair per reachable stretch */
+  var ends=[];
+  ivs.forEach(function(iv){
+    var glow=new THREE.Mesh(reachBandGeometry(iv[0],iv[1],0.62,1.175), previewMat(0xff8c1a,0.38));
+    glow.renderOrder=3; g.add(glow);
+    var band=new THREE.Mesh(reachBandGeometry(iv[0],iv[1],0.50,1.195), previewMat(0xffc21f,0.82));
+    band.renderOrder=4; g.add(band);
+    ends.push(iv[0],iv[1]);
+  });
+  var p=new THREE.Vector3(), tan=new THREE.Vector3();
+  /* white end bars across the belt at every reach limit */
+  ends.forEach(function(d){
+    beltPath.pointAt(d,p); beltPath.tangentAt(d,tan);
+    var nx=-tan.z, nz=tan.x;
+    var bar=new THREE.Mesh(new THREE.BoxGeometry(1.14,0.07,0.16), previewMat(0xffffff,0.95));
+    bar.position.set(p.x,1.24,p.z);
+    bar.rotation.y=Math.atan2(-nz,nx);
+    bar.renderOrder=5; g.add(bar);
+    var post=new THREE.Mesh(new THREE.SphereGeometry(0.13,12,10), previewMat(0xffffff,0.95));
+    post.position.set(p.x,1.38,p.z); post.renderOrder=5; g.add(post);
+  });
+  /* bright marker on the seat's own belt anchor — where the
+     reach is measured from */
+  beltPath.pointAt(seat.beltDist,p);
+  var anchor=new THREE.Mesh(new THREE.CircleGeometry(0.30,24), previewMat(0xffffff,0.95));
+  anchor.rotation.x=-Math.PI/2; anchor.position.set(p.x,1.215,p.z); anchor.renderOrder=5; g.add(anchor);
+  var anchorDot=new THREE.Mesh(new THREE.CircleGeometry(0.17,20), previewMat(0xc8402a,0.95));
+  anchorDot.rotation.x=-Math.PI/2; anchorDot.position.set(p.x,1.225,p.z); anchorDot.renderOrder=6; g.add(anchorDot);
+  /* a ring under every plate currently inside the window, so the
+     player sees not just the stretch but the exact plates in it */
+  var onBelt=(S.platesOnBelt||[]).concat(decorPlates);
+  onBelt.forEach(function(pl){
+    if(typeof pl.dist!=="number") return;
+    if(!plateInReach(seat,reach,pl.dist)) return;
+    beltPath.pointAt(pl.dist,p);
+    var rad=(pl.rad||0.55)+0.14;
+    var ringGeo=new THREE.RingGeometry(rad-0.09,rad,28); ringGeo.rotateX(-Math.PI/2);
+    var ring=new THREE.Mesh(ringGeo, previewMat(0xffe95e,0.98));
+    ring.position.set(p.x,1.21,p.z); ring.renderOrder=6; g.add(ring);
+  });
+  tableGroup.add(g);
+  reachPreview.group=g; reachPreview.mats=mats;
+  reachPreview.seatIndex=seatIndex; reachPreview.key=key;
+  showReachPanel(key);
 }
 function onPlateDragMove(e){
   if(!plateDrag) return;
@@ -3469,10 +3841,26 @@ function onPlateDragMove(e){
     d.el.style.visibility="hidden";
   }
   d.ghost.style.left=e.clientX+"px"; d.ghost.style.top=e.clientY+"px";
+  /* reach preview follows the hovered seat as the drag moves */
+  if(typeof e.clientX==="number"){
+    var hover=seatAtPointer(e.clientX,e.clientY);
+    /* over the top row the drop means "unseat", not a seat — no preview */
+    var rowEl=$("eaterRow");
+    if(rowEl && !rowEl.hidden){
+      var rr2=rowEl.getBoundingClientRect();
+      if(e.clientX>=rr2.left-16 && e.clientX<=rr2.right+16 && e.clientY>=rr2.top-16 && e.clientY<=rr2.bottom+20) hover=-1;
+    }
+    if(hover!==d.hoverSeat){
+      d.hoverSeat=hover;
+      if(hover>=0) showReachPreview(d.key,hover);
+      else clearReachPreview();
+    }
+  }
 }
 function onPlateDragEnd(e){
   if(!plateDrag) return;
   var d=plateDrag; plateDrag=null;
+  clearReachPreview();
   if(!d.active) return;
   suppressPlateClick=Date.now();
   if(d.ghost) d.ghost.remove();
@@ -3483,46 +3871,55 @@ function onPlateDragEnd(e){
   if(e.clientX>=rr.left-16 && e.clientX<=rr.right+16 && e.clientY>=rr.top-16 && e.clientY<=rr.bottom+20){
     unseatEater(d.key); return;
   }
-  /* dropped on a seat? — raycast the 3D seat hit shapes */
-  if(renderer && raycaster && pointerV){
-    var dom=renderer.domElement, r=dom.getBoundingClientRect();
-    pointerV.x=((e.clientX-r.left)/r.width)*2-1;
-    pointerV.y=-((e.clientY-r.top)/r.height)*2+1;
-    raycaster.setFromCamera(pointerV,camera);
-    var hits=raycaster.intersectObjects(SEATS.map(function(s){return s.hit;}),false);
-    if(hits.length){ seatEaterAt(d.key, hits[0].object.userData.seatIndex); return; }
-    /* Screen-space fallback: a drop that lands on the visible
-       customer / cushion but just misses the hit cylinder still
-       counts — seat at the nearest slot whose projected centre
-       is within ~90px of the drop point. */
-    var best=-1, bd=90;
-    for(var si=0; si<SEATS.length; si++){
-      if(!SEATS[si].hit) continue;
-      var wp=new THREE.Vector3();
-      SEATS[si].hit.getWorldPosition(wp); wp.y+=0.6; wp.project(camera);
-      if(wp.z>1) continue;
-      var sx=(wp.x*0.5+0.5)*r.width+r.left, sy=(-wp.y*0.5+0.5)*r.height+r.top;
-      var dd=Math.hypot(e.clientX-sx, e.clientY-sy);
-      if(dd<bd){ bd=dd; best=si; }
-    }
-    if(best>=0){ seatEaterAt(d.key, best); return; }
-  }
+  /* dropped on a seat? — seat there */
+  var best=seatAtPointer(e.clientX,e.clientY);
+  if(best>=0){ seatEaterAt(d.key, best); return; }
   /* dropped anywhere else: the plate simply snaps back */
 }
 document.addEventListener("pointermove",onPlateDragMove);
 document.addEventListener("pointerup",onPlateDragEnd);
 document.addEventListener("pointercancel",onPlateDragEnd);
-function renderLegend(){
-  var lg=$("legend"); lg.innerHTML="";
-  Object.keys(SUSHI).forEach(function(k){
-    var s=SUSHI[k];
-    var b=document.createElement("button");
-    b.className="legend-row";
-    b.setAttribute("aria-label","See "+s.name+" large");
-    b.innerHTML='<i style="background:'+s.top+'"></i><span>'+s.name+' — '+s.trait+'</span><span class="go" aria-hidden="true">›</span>';
-    b.addEventListener("click",function(){ openGallery(k); });
-    lg.appendChild(b);
+/* ============ WAVE SELECT (in the ☰ menu) ============
+   One button per wave, 1..MAXWAVE. Cleared waves carry a ✓;
+   the wave that plays next is highlighted. Picking a wave
+   retargets the Start button at it: between waves the run
+   (score, plates, seating) carries over untouched, while a
+   pick made mid-wave or after the night ends restarts the
+   night fresh at the chosen wave. */
+function renderWaveGrid(){
+  var wg=$("waveGrid"); wg.innerHTML="";
+  for(var n=1;n<=MAXWAVE;n++){
+    (function(n){
+      var b=document.createElement("button");
+      b.className="wavebtn"; b.dataset.wave=n;
+      b.addEventListener("click",function(){ selectWave(n); });
+      wg.appendChild(b);
+    })(n);
+  }
+  syncWaveGrid();
+}
+function syncWaveGrid(){
+  var wg=$("waveGrid"); if(!wg || !wg.children.length) return;
+  var next=Math.min(S.wave+1,MAXWAVE);
+  Array.prototype.forEach.call(wg.children,function(b){
+    var n=+b.dataset.wave;
+    var done=n<=S.wave, isNext=(n===next && !S.over);
+    b.classList.toggle("next",isNext);
+    b.innerHTML=n+(done?' <span class="tick" aria-hidden="true">✓</span>':"");
+    b.setAttribute("aria-label","Play wave "+n+(isNext?" — up next":done?" — cleared":""));
   });
+}
+function selectWave(n){
+  if(S.phase==="prep" && !S.over){
+    S.wave=n-1;
+  } else {
+    resetGame();
+    S.wave=n-1;
+  }
+  updateHUD(); updateNextWave(); syncWaveGrid();
+  $("menuPanel").hidden=true; $("menuBtn").setAttribute("aria-expanded","false");
+  pop(520);
+  toast("Wave "+n+" chosen — seat your eaters, then press ▶ Start Wave "+n+".");
 }
 
 /* ============ SUSHI GALLERY — large live view of each type ====
@@ -3577,10 +3974,9 @@ function galleryShow(i){
   $("galleryName").textContent=s.name;
   $("galleryTrait").textContent=s.trait;
   $("galleryCount").textContent=(gal.idx+1)+" of "+GALLERY_TYPES.length;
+  /* HP is the only dish stat there is — no speed, no worth. */
   $("galleryStats").innerHTML=
-    '<span class="gstat"><span>Health</span>'+s.hp+'</span>'
-    +'<span class="gstat"><span>Belt speed</span>'+s.speed.toFixed(2)+'</span>'
-    +'<span class="gstat"><span>Worth</span>'+s.value+(s.value===1?" empty plate":" empty plates")+'</span>';
+    '<span class="gstat"><span>Health</span>'+s.hp+'</span>';
   var stage=$("galleryStage");
   if(!threeOK || !tableGroup){
     if(!stage.querySelector(".gfallback")) stage.innerHTML='<div class="gfallback">3D is unavailable in this browser, so the large view can\'t be drawn.</div>';
@@ -3591,8 +3987,7 @@ function galleryShow(i){
   var p={type:type, hp:s.hp, maxHp:s.hp, boss:!!s.boss, lidOff:false, dead:false, node:null};
   var g=makePlateMesh(p);
   tableGroup.remove(g);
-  if(p.hpBg) g.remove(p.hpBg);
-  if(p.hpFg) g.remove(p.hpFg);
+  if(p.hpBar) g.remove(p.hpBar);
   g.scale.setScalar(s.boss? 2.0 : 2.3);
   g.rotation.y=0.6;
   gal.scene.add(g); gal.mesh=g;
@@ -3677,7 +4072,6 @@ $("galleryPrev").addEventListener("click",function(){ galleryShow(gal.idx-1); })
 $("galleryNext").addEventListener("click",function(){ galleryShow(gal.idx+1); });
 $("eaterPrev").addEventListener("click",function(){ eaterShow(galE.idx-1); });
 $("eaterNext").addEventListener("click",function(){ eaterShow(galE.idx+1); });
-$("galleryBtn").addEventListener("click",function(){ openGallery(); });
 $("infoBtn").addEventListener("click",function(){ openGallery(); });
 $("gallery").addEventListener("click",function(e){ if(e.target===$("gallery")) closeGallery(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape" && gal.open) closeGallery(); });
@@ -3727,16 +4121,21 @@ function initPicking(){
     if(!downPos) return;
     var moved=Math.hypot(e.clientX-downPos[0], e.clientY-downPos[1]); downPos=null;
     if(moved>8) return;
-    var r=dom.getBoundingClientRect();
-    pointerV.x=((e.clientX-r.left)/r.width)*2-1;
-    pointerV.y=-((e.clientY-r.top)/r.height)*2+1;
-    raycaster.setFromCamera(pointerV,camera);
-    raycaster.intersectObjects(SEATS.map(function(s){return s.hit;}),false);
-    /* Tapping a seat (or anywhere on the board) never opens a
-       dialog and never assigns a seat — seating is drag-and-drop
-       from the plates row only. A board tap just closes any
-       panel that happens to be open. */
+    /* Tapping never assigns a seat — seating is drag-and-drop
+       from the plates row only — and never opens a dialog.
+       Tapping a SEATED eater shows their reach on the belt as
+       a reference (the same band and info panel as the drag
+       preview) so any seated eater's coverage can be checked
+       at any time; tapping that same eater again, an empty
+       slot, or anywhere else on the board dismisses it. Any
+       other board tap just closes any panel that happens to
+       be open. */
     setDetail(-1);
+    var si=seatAtPointer(e.clientX,e.clientY);
+    if(si>=0 && SEATS[si].cust){
+      if(reachRefSeat===si) clearReachPreview();
+      else { showReachPreview(SEATS[si].cust.type,si); reachRefSeat=si; }
+    } else if(reachRefSeat>=0) clearReachPreview();
   });
 }
 
@@ -3752,6 +4151,34 @@ function updateHUD(){
 function updateNextWave(){
   var w=Math.min(S.wave+1,MAXWAVE);
   $("nextWave").textContent = S.wave>=MAXWAVE ? "Final wave cleared — what a service!" : waveDesc(w);
+  renderWavePreview();
+  refreshDecorPlates();
+  syncWaveGrid();
+}
+/* WAVE PREVIEW — renders the next/selected wave's plate strip
+   from waveComp(w): the very list the Start button copies into
+   S.spawnQueue, so the previewed sequence is exactly the
+   sequence that spawns — same plates, same order, boss in its
+   true position (last in Wave 5; every slot in Wave 10).
+   Called from updateNextWave(), which every wave-state change
+   funnels through — including every selectWave() call — so the
+   strip always shows the wave Start Wave will launch. */
+function renderWavePreview(){
+  var strip=$("wpStrip"), countsEl=$("wpCounts");
+  if(!strip||!countsEl) return;
+  if(S.wave>=MAXWAVE){ strip.innerHTML=""; countsEl.textContent=""; strip.removeAttribute("aria-label"); return; }
+  var w=Math.min(S.wave+1,MAXWAVE);
+  var seq=waveComp(w);
+  var html="", counts={}, order=[];
+  seq.forEach(function(t,i){
+    var s=SUSHI[t];
+    if(!counts[t]){ counts[t]=0; order.push(t); }
+    counts[t]++;
+    html+='<span class="pdisc'+(s.boss?" boss":"")+'" style="--rim:'+s.rim+';--top:'+s.top+'" title="'+(i+1)+". "+s.name+(s.boss?" — boss plate":"")+'"></span>';
+  });
+  strip.innerHTML=html;
+  strip.setAttribute("aria-label","Wave "+w+" plates in spawn order: "+seq.map(function(t){return SUSHI[t].name;}).join(", "));
+  countsEl.textContent=order.map(function(t){ return SUSHI[t].name+" ×"+counts[t]; }).join(" · ")+" — "+seq.length+" plates in order";
 }
 
 /* ============ GAME FLOW ============ */
@@ -3759,10 +4186,11 @@ $("startBtn").addEventListener("click",function(){
   if(S.phase!=="prep"||S.over) return;
   if(!SEATS.some(function(s){return s.cust;})){ toast("Seat at least one customer first — drag an eater's plate from the row up top onto a numbered slot."); return; }
   removeDecorPlates();
+  clearReachPreview();
   S.wave++; S.spawnQueue=waveComp(S.wave); S.spawnTimer=0.5; S.phase="wave";
   $("startBtn").disabled=true; $("startBtn").textContent="Service running…";
   pop(520); updateHUD(); updateNextWave();
-  toast("Wave "+S.wave+" — here come the plates!");
+  toast("Wave "+S.wave+" · "+WAVE_DEFS[S.wave-1].theme+" — here come the plates!");
 });
 $("speedBtn").addEventListener("click",function(){
   S.speed = S.speed===1?2:1;
@@ -3779,7 +4207,7 @@ $("soundBtn").addEventListener("click",function(){
 $("menuBtn").addEventListener("click",function(){
   var p=$("menuPanel"), open=p.hidden;
   p.hidden=!open; this.setAttribute("aria-expanded", open?"true":"false");
-  if(open) setDetail(-1);
+  if(open){ setDetail(-1); syncWaveGrid(); }
 });
 $("menuClose").addEventListener("click",function(){ $("menuPanel").hidden=true; $("menuBtn").setAttribute("aria-expanded","false"); });
 $("rotL").addEventListener("click",function(){ camAzTarget+=Math.PI/4; });
@@ -3797,6 +4225,7 @@ function resetGame(){
   S.platesOnBelt.forEach(function(p){ if(p.node) tableGroup.remove(p.node); });
   sinkList.forEach(function(sk){ if(sk.p.node) tableGroup.remove(sk.p.node); }); sinkList=[];
   removeDecorPlates();
+  clearReachPreview();
   fxList.forEach(function(f){ tableGroup.remove(f.obj); }); fxList=[];
   resetState();
   addDecorPlates();
@@ -3811,7 +4240,7 @@ function hates(custType,sushiType){ return CUSTOMERS[custType].hates.indexOf(sus
 var _v1=new THREE.Vector3(), _v2=new THREE.Vector3();
 function spawnPlate(type){
   var s=SUSHI[type];
-  var p={type:type, hp:s.hp, maxHp:s.hp, dist:0, speed:s.speed, value:s.value, boss:!!s.boss, lidOff:false, dead:false, node:null, dropT:0, rad:s.boss?0.6875:0.55};
+  var p={type:type, hp:s.hp, maxHp:s.hp, dist:0, boss:!!s.boss, lidOff:false, dead:false, node:null, dropT:0, rad:s.boss?0.6875:0.55};
   p.node=makePlateMesh(p);
   /* The plate appears up in the UFO's tractor beam and drops onto
      the belt start (see the drop animation in the frame loop). */
@@ -3832,14 +4261,24 @@ function stepSink(dt){
   }
 }
 /* Display plates: between waves the belt stays loaded with
-   sushi, as in the concept art. Purely decorative — cleared the
-   moment a wave starts. */
-var decorPlates=[];
+   sushi, as in the concept art. These plates ARE the plate
+   preview of the upcoming wave: they are built from
+   waveComp(next wave) — the exact sequence Start Wave will
+   spawn, in spawn order, boss plates included (last in
+   Wave 5; every plate in Wave 10) — spread evenly around the
+   belt. Purely decorative — cleared the moment a wave starts.
+   decorWave records which wave the plates on the belt were
+   built for, so refreshDecorPlates() can rebuild them the
+   moment a different wave is selected. */
+var decorPlates=[], decorWave=0;
 function addDecorPlates(){
   if(decorPlates.length || !threeOK || !scene) return;
-  var types=["salmon","tuna","tamago","shrimp","salmon","cali","salmon","tamago","tuna","salmon","wasabi","shrimp","salmon","ikura","tamago","tuna","salmon","shrimp","tamago","salmon"];
+  var w=Math.min(S.wave+1,MAXWAVE);
+  var types=waveComp(w);
+  decorWave=w;
   for(var i=0;i<types.length;i++){
-    var p={type:types[i], hp:1, maxHp:1, dist:beltPath.total*(i+0.5)/types.length, boss:false, lidOff:false, dead:false, node:null};
+    var t=types[i], boss=!!SUSHI[t].boss;
+    var p={type:t, hp:1, maxHp:1, dist:beltPath.total*(i+0.5)/types.length, boss:boss, rad:boss?0.6875:0.55, lidOff:false, dead:false, node:null};
     p.node=makePlateMesh(p);
     beltPath.pointAt(p.dist,_v1); p.node.position.copy(_v1); p.node.position.y=1.16;
     beltPath.tangentAt(p.dist,_v2); p.node.rotation.y=-Math.atan2(_v2.z,_v2.x);
@@ -3848,7 +4287,22 @@ function addDecorPlates(){
 }
 function removeDecorPlates(){
   decorPlates.forEach(function(p){ if(p.node) tableGroup.remove(p.node); });
-  decorPlates=[];
+  decorPlates=[]; decorWave=0;
+}
+/* Keep the belt's preview plates matched to the wave Start
+   Wave will launch. Called from updateNextWave(), which every
+   wave-state change funnels through — including every
+   selectWave() call — so picking a new level in the menu
+   immediately re-dresses the belt with that level's plates.
+   A no-op while a wave is running or the night is over (the
+   belt carries real plates then, not preview plates), and a
+   no-op when the plates already show the selected wave. */
+function refreshDecorPlates(){
+  if(!S || S.phase!=="prep" || S.over) return;
+  var w=Math.min(S.wave+1,MAXWAVE);
+  if(decorPlates.length && decorWave===w) return;
+  removeDecorPlates();
+  addDecorPlates();
 }
 function customerAct(seat,dt){
   var cu=seat.cust, c=CUSTOMERS[cu.type];
@@ -3863,15 +4317,18 @@ function customerAct(seat,dt){
   if(cu.cooldown>0) return;
   if(cu.burstPause>0){ cu.burstPause-=dt; return; }
   var best=null;
-  /* Reach: a plate is reachable only while its distance
-     along the belt from this seat's belt anchor is within the
-     eater's eatDist — plates further along the belt (either way)
-     slide past untouched. */
+  /* Reach: a plate is reachable only while the shared reach
+     test (plateInReach) accepts it — within eatDist of the
+     seat's belt anchor along the belt, OR within eatDist of
+     the seat in a straight line, which is how a long reach
+     (Frog's 4.2) stretches across to the adjacent belt run.
+     The reach preview draws exactly this test, so what the
+     band covers is what gets eaten. */
   var reach=c.eatDist;
   for(var i=0;i<S.platesOnBelt.length;i++){
     var p=S.platesOnBelt[i];
     if(p.dropT<1) continue;   /* still falling out of the UFO */
-    if(Math.abs(p.dist-seat.beltDist) > reach) continue;
+    if(!plateInReach(seat,reach,p.dist)) continue;
     if(hates(cu.type,p.type)) continue;
     if(cu.type==="fox" && !likes(cu.type,p.type)) continue;
     if(cu.asleep && cu.type==="raccoon"){
@@ -3879,7 +4336,7 @@ function customerAct(seat,dt){
          if where it will be shortly is still within Reach,
          let it pass for now */
       var aheadDist=Math.min(p.dist+1.7,beltPath.total);
-      if(Math.abs(aheadDist-seat.beltDist) <= reach) continue;
+      if(plateInReach(seat,reach,aheadDist)) continue;
     }
     if(!best || p.dist>best.dist) best=p;
   }
@@ -3902,10 +4359,12 @@ function customerAct(seat,dt){
   if(best.hp<=0){
     best.dead=true;
     if(best.node) tableGroup.remove(best.node);
-    S.plates+=best.value; S.score+= best.boss? 50 : 10*S.wave;
+    /* Every dish eaten is worth exactly one empty plate —
+       there is no per-dish plate value any more. */
+    S.plates+=1; S.score+= best.boss? 50 : 10*S.wave;
     cu.stack++; cu.fullness=Math.min(100,cu.fullness+6);
     drawStack(seat);
-    floatText(_v1.clone(), "+"+best.value+" plates","#ffe08a");
+    floatText(_v1.clone(), "+1 plate","#ffe08a");
     renderShop(); updateHUD();
     if(S.selSeat===SEATS.indexOf(seat)) setDetail(S.selSeat);
   }
@@ -3924,6 +4383,11 @@ function frame(now){
   /* empty-stool rings pulse */
   var pulse=0.72+Math.sin(now*0.004)*0.22;
   SEATS.forEach(function(seat){ if(seat.ring && seat.ring.visible){ seat.ring.material.opacity=pulse; } });
+  /* reach preview (drag hover) pulses so it can't be missed */
+  if(reachPreview.group){
+    var rpulse=0.84+Math.sin(now*0.006)*0.16;
+    reachPreview.mats.forEach(function(m){ if(m) m.opacity=(m.userData.base||0.85)*rpulse; });
+  }
   /* UFO hover + beam shimmer, abyss rim glow, plates sinking */
   if(ufoGroup){ ufoGroup.position.y=3.05+Math.sin(now*0.0016)*0.13; ufoGroup.rotation.y=now*0.0004; }
   if(ufoBeamMat) ufoBeamMat.opacity=0.15+0.07*Math.sin(now*0.005);
@@ -3957,7 +4421,9 @@ function frame(now){
         p.node.position.y=2.72-(2.72-1.16)*de;
         continue;
       }
-      p.dist += p.speed*dt;
+      /* Every plate travels at the one BELT_SPEED — no plate
+         can ever catch up to or overtake another. */
+      p.dist += BELT_SPEED*dt;
       if(p.dist>=beltPath.total){
         /* The plate tips into the abyss and vanishes (animated by
            stepSink) instead of blinking out at the stale bin. */
@@ -3973,13 +4439,14 @@ function frame(now){
       p.node.position.copy(_v1);
       beltPath.tangentAt(p.dist,_v2);
       p.node.rotation.y=-Math.atan2(_v2.z,_v2.x);
-      if(p.hpBg && p.hpBg.visible) updateHPBar(p);
+      if(p.hpBar && p.hpBar.visible) updateHPBar(p);
       /* gentle bob so plates feel alive on the belt */
       p.node.position.y=1.16+Math.sin(now*0.003+p.dist*2)*0.008;
     }
-    /* Spacing pass: a faster plate catching a slower one stops a
-       plate's width behind it instead of overlapping — the bigger
-       plates queue up like real plates bunching on a belt. */
+    /* Spacing pass: all plates travel at the one belt speed, so
+       nothing can catch up — this pass is just the guarantee
+       that plates never overlap, each stopping a plate's width
+       behind the one ahead, like real plates bunching on a belt. */
     if(S.platesOnBelt.length>1){
       var srt=S.platesOnBelt.slice().sort(function(a,b){ return b.dist-a.dist; });
       for(var sk2=1; sk2<srt.length; sk2++){
@@ -4046,7 +4513,7 @@ function frame(now){
 
 /* ============ INIT ============ */
 resetState();
-renderShop(); renderLegend(); updateHUD(); updateNextWave();
+renderShop(); renderWaveGrid(); updateHUD(); updateNextWave();
 try{
   if(!window.THREE) throw new Error("three.js failed to load");
   buildScene();
